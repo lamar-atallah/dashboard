@@ -1,0 +1,22 @@
+<nav class="sidebar" [class.collapsed]="collapsed()">
+  <button type="button" class="brand" (click)="toggle()">
+    @if (collapsed()) {
+      <span class="brand-mark">D</span>
+    } @else {
+      <span class="brand-name">Dashboard POC</span>
+    }
+  </button>
+
+  <ul class="nav-list">
+    @for (item of navItems; track item.route) {
+      <li [routerLink]="item.route" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: false }">
+        @if (collapsed()) {
+          <span class="nav-mark">{{ item.short }}</span>
+        } @else {
+          <span class="nav-label">{{ item.label }}</span>
+        }
+      </li>
+    }
+  </ul>
+</nav>

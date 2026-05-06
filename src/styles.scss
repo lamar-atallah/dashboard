@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$blue-palette, 700);
+$accent:  mat.define-palette(mat.$green-palette, 600);
+$theme:   mat.define-light-theme((
+  color: (primary: $primary, accent: $accent)
+));
+
+@include mat.all-component-themes($theme);
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}

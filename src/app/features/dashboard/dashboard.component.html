@@ -1,0 +1,46 @@
+<div class="app-shell">
+  <app-sidebar />
+
+  <main class="main-content">
+    @if (isLoading()) {
+      <div class="loading-overlay">Loading dashboard...</div>
+    }
+
+    @if (rawData(); as d) {
+      <header class="dash-header">
+        <div>
+          <h1>{{ d.title }}</h1>
+          <p>{{ d.subtitle }}</p>
+        </div>
+      </header>
+
+      @if (filter.hasActiveFilter()) {
+        <div class="filter-bar">
+          <mat-chip-set>
+            <mat-chip color="primary" (click)="filter.clearAll()">
+              {{ filter.activeFilterLabel() }} &nbsp; × Clear
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+      }
+
+      <section class="row-top">
+        <app-verification-status [statuses]="d.verificationStatuses" />
+        <app-completion-score />
+        <app-published-stats [stats]="d.publishedStats" />
+      </section>
+
+      <section class="row-mid">
+        <app-profile-elements-chart />
+        <app-posts-trend />
+      </section>
+
+      <section class="row-bot">
+        <app-locations-table
+          [headerFilterEnabled]="true"
+          [cellFilterEnabled]="true"
+          [sortEnabled]="false" />
+      </section>
+    }
+  </main>
+</div>

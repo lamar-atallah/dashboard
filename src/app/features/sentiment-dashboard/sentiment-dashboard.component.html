@@ -1,0 +1,55 @@
+<div class="app-shell">
+  <app-sidebar />
+
+  <main class="main-content">
+    @if (isLoading()) {
+      <div class="loading-overlay">Loading sentiment dashboard…</div>
+    } @else {
+      <header class="dash-header">
+        <div>
+          <h1>SPL_UAT</h1>
+          <p>SENTIMENT_EN_DESKTOP</p>
+        </div>
+      </header>
+
+      @if (filter.hasActiveFilter()) {
+        <div class="filter-bar">
+          <mat-chip-set>
+            @for (chip of filter.activeFilterChips(); track chip.axis) {
+              <mat-chip color="primary" (click)="clearChip(chip.axis)">
+                {{ chip.label }} &nbsp; ×
+              </mat-chip>
+            }
+            <mat-chip class="clear-all" (click)="filter.clearAll()">Clear all</mat-chip>
+          </mat-chip-set>
+        </div>
+      }
+
+      <section class="row-slicers">
+        <app-hierarchy-slicer
+          title="Year, Month, Day"
+          [nodes]="dateNodes()"
+          [selectedIds]="dateSelection()"
+          (selectionChange)="onDateSelectionChange($event)" />
+
+        <app-hierarchy-slicer
+          title="Brand, Location, store…"
+          [nodes]="brandNodes()"
+          [selectedIds]="brandSelection()"
+          (selectionChange)="onBrandSelectionChange($event)" />
+
+        <div class="spacer"></div>
+      </section>
+
+      <section class="row-top">
+        <app-category-table />
+        <app-distribution-scatter />
+      </section>
+
+      <section class="row-bot">
+        <app-top-actions />
+        <app-sentiment-trend />
+      </section>
+    }
+  </main>
+</div>

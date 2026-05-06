@@ -1,0 +1,61 @@
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Roboto', 'Inter', sans-serif;
+  background: #f4f6f9;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loading-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #888;
+  flex: 1;
+}
+
+.dash-header {
+  h1 { margin: 0; font-size: 18px; font-weight: 700; color: #222; }
+  p  { margin: 2px 0 0; font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; }
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  mat-chip { cursor: pointer; font-size: 12px; }
+}
+
+.row-top {
+  display: grid;
+  grid-template-columns: 220px 1fr 2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.row-mid {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.row-bot {
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .row-top, .row-mid {
+    grid-template-columns: 1fr;
+  }
+}
